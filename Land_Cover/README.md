@@ -14,8 +14,7 @@ Land cover for Virginia's 133 counties and independent cities, 1985–2025
 | `dashboard.js`, `style.css`, `template.html` | The dashboard's charts, maps, styling and page shell. |
 | `prepare_map_frames.py` | Recolors the land-cover map frames in `data.json` (needs numpy, pillow). |
 | `prepare_intensity_frames.py` | Makes the four development-type map frames in `data.json` (needs numpy, pillow). |
-| `01_load_annual_frames.py`, `02_prune_frames.py` | Load the annual map frames into `data.json`, then trim the ones the dashboard does not draw. |
-| `prepare_data.R` | Builds the runtime tables and recolored rasters from the source files in `data/`. Writes to `output/`. |
+| `01_load_annual_frames.py` | Loads the annual map frames and county statistics into `data.json`. |
 
 ## `data/`
 
@@ -31,13 +30,11 @@ Land cover for Virginia's 133 counties and independent cities, 1985–2025
 ```bash
 python scripts/build_dashboard.py            # writes Land_Cover/VVN_Land_Cover_Dashboard_v2.html
 python scripts/build_dashboard.py --output path/to/file.html
-Rscript scripts/prepare_data.R               # writes Land_Cover/output/
 ```
 
 ## Notes
 
 - The website fonts are not included. Without `data/fonts/` the build skips them and the page uses fallback fonts. To match the live page, add the five `.woff2` files (GinesoCond 400, 600 italic, 700; AcherusGrotesque 400, 700) to `data/fonts/`.
 - `01_load_annual_frames.py` expects the annual frame images from the original article build, which are not in this repository. Its result is already in `data.json`.
-- `prepare_data.R` warns about two 3D figures (`fig5`, `fig6`). They come from a separate figure script and the build does not need them.
 - The frame scripts edit `data.json` in place; work on a copy.
 - This does not include the original 30 m satellite processing in Earth Engine.
