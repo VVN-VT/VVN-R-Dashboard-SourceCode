@@ -3,7 +3,7 @@ import base64, io, json, re
 from pathlib import Path
 import numpy as np
 from PIL import Image
-p=Path(__file__).parent/'data.json'
+p=Path(__file__).resolve().parent.parent/'data'/'data.json'
 d=json.loads(p.read_text())
 palette=np.array([[230,159,0],[86,180,233],[0,158,115],[204,121,167]],dtype=np.int32)
 # Light colors for the four development types (match IC in dashboard.js).

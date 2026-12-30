@@ -26,7 +26,7 @@ import pathlib
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
-DATA = HERE / "data.json"
+DATA = HERE.parent / "data" / "data.json"
 
 # the article's build output, found by walking up to the shared root
 def find(rel):
@@ -38,8 +38,8 @@ def find(rel):
 
 
 FRAMES = find("insights page/01_land cover/assets/frames/annual")
-COVER_CSV = find("insights page/01_land cover/datasets/county_cover_annual.csv")
-INTENSITY_CSV = find("insights page/01_land cover/datasets/county_development_intensity_annual.csv")
+COVER_CSV = HERE.parent / "data" / "county_cover_annual.csv"
+INTENSITY_CSV = HERE.parent / "data" / "county_development_intensity_annual.csv"
 YEARS = list(range(1985, 2026))
 ORDER = ["forest", "agriculture", "developed", "wetlands",
          "open_water", "shrub_grass", "barren"]

@@ -23,7 +23,7 @@ import re
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
-DATA = HERE / "data.json"
+DATA = HERE.parent / "data" / "data.json"
 KEEP_COVER = {"m5_cover_1985"}          # the development tab's base layer
 
 # A 1x1 transparent PNG. Only m5_cover_1985 is ever drawn; the other forty

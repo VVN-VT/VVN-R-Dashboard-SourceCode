@@ -11,7 +11,7 @@ the whole suite can be read from one place.
 | `Crop_Maps/` | https://01a14d78-b04c-7004-4ae5-93b4b9fee1ac.share.connect.posit.cloud/ |
 | `Dairy_Maps/` | https://01a14d7c-cf88-4db7-6b14-30ea0d937de6.share.connect.posit.cloud/ |
 | `Data_Centers_Maps/` | https://01a156e3-b00c-e65f-1d75-627cd7193a73.share.connect.posit.cloud/ |
-| `Land_Cover/` | https://connect.posit.cloud/vvn-vt/content/01a2c3a7-3216-877c-de48-311064e5101b (HTML dashboard; folder holds its build scripts and source data, not the two-file layout below) |
+| `Land_Cover/` | https://connect.posit.cloud/vvn-vt/content/01a2c3a7-3216-877c-de48-311064e5101b (HTML dashboard; `scripts/` holds the code that builds it, `data/` the source data, instead of the two-file layout below) |
 | `Rural_Health_Maps/` | https://01a1518c-a3c0-db66-9996-06250d00d13d.share.connect.posit.cloud/ |
 | `Solar_Maps/` | https://01a14d76-a411-40be-11f4-58799b237c5a.share.connect.posit.cloud/ |
 | `VCE_Maps/` | https://01a14d78-468d-db11-2e98-2951d33595ac.share.connect.posit.cloud/ |

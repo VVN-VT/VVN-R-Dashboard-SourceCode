@@ -37,12 +37,12 @@ HERE <- local({
   f <- gsub("~+~", " ", f, fixed = TRUE)
   if (length(f)) normalizePath(dirname(f[1])) else normalizePath(".")
 })
-DATA_PATH <- HERE                                   # sources live beside this
-APP_ROOT  <- dirname(HERE)
+DATA_PATH <- file.path(dirname(HERE), "data")        # sources live in ../data
+APP_ROOT  <- file.path(dirname(HERE), "output")      # tables and recolored rasters are written here
 # Processed tables go to the app's folder, not back into the source folder.
 # Deployment_Data is what ships; Land_Cover_Data is what reproduces it.
 OUT_PATH  <- file.path(APP_ROOT, "Deployment_Data")
-dir.create(OUT_PATH, showWarnings = FALSE)
+dir.create(OUT_PATH, recursive = TRUE, showWarnings = FALSE)
 SNAPSHOTS <- as.integer(seq(1985, 2025, by = 5))
 ANNUAL    <- 1985:2025L
 ORIGINS   <- c("forest", "farmland", "shrub_grass", "wetland", "other")
@@ -373,7 +373,7 @@ RASTER_OUT <- file.path(APP_ROOT, "www", "rasters")
 dir.create(RASTER_OUT, recursive = TRUE, showWarnings = FALSE)
 # The reorganization split sources from deployment: the raw categorical
 # renders are a reproducibility input, so they live beside this script.
-raw_dir <- file.path(HERE, "raw_rasters")
+raw_dir <- file.path(DATA_PATH, "raw_rasters")
 
 # Every year the raw folder actually holds, rather than the nine snapshots.
 # The upstream article now renders all 41 (assets/frames/annual), at half the
