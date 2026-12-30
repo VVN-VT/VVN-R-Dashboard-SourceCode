@@ -347,7 +347,7 @@ function lcTimeline(){
 function lcDonut(d,y,baseD){
  // In change view the ring shows where the net change went: the classes that
  // gained, sized by their gain. With every class shown the ring carries no
- // number of its own; each slice gets a leader line and a labelled box instead.
+ // number of its own; each slice gets a leader line and a labeled box instead.
  const vals=baseD?d.values.map((v,i)=>Math.max(0,v-baseD.values[i])):d.values;
  const den=total(vals),r=39,c=2*Math.PI*r,W=110,H=110,cx=W/2,cy=H/2,all=cls==='all';
  let off=0;
@@ -597,7 +597,7 @@ const RAMP_FARM=['#F0E2BE','#E3C98E','#D0A95F','#B4863A'];
 const CONV_NONE='#2A3640';
 const convMaxCache={};
 function convMax(){
- // One colour scale for every year, so a place darkens as conversion accumulates.
+ // One color scale for every year, so a place darkens as conversion accumulates.
  const key=originPeriod;if(convMaxCache[key]!==undefined)return convMaxCache[key];
  let m=.1;const yrs=originPeriod==='annual'?Y.filter(y=>y>1985):[2025];
  for(const id of IDS)for(const y of yrs)for(const k of [0,1]){const v=conversion(id,k,y,'rate');if(v&&v>m)m=v}
