@@ -253,9 +253,9 @@ function map(contents,{selection='all',flag='',dark=false,interactive=true,layer
 }
 function spatial(prefix,y){const fy=available(prefix,y);return {fy,uri:D.frames[prefix+fy]}}
 
-// The nine Northern Virginia jurisdictions, so the headline share is computed
-// rather than transcribed: the mapped-area figure had drifted to 3.3% in text
-// while the data says 3.1%.
+// The nine Northern Virginia counties and independent cities, so the headline
+// share is computed rather than transcribed. The area share uses mapped land
+// excluding open water (slot 1), the same denominator as the Insight's 3.3%.
 const NOVA=['51013','51059','51107','51153','51510','51600','51610','51683','51685'];
 function about(){
  const a=agg(2025,IDS),b=agg(1985,IDS);
@@ -263,7 +263,7 @@ function about(){
  const startPeriod=agg(2005,IDS)[2]-agg(2000,IDS)[2],lastPeriod=a[2]-agg(2020,IDS)[2];
  const paceDecline=Math.round(100*(1-lastPeriod/startPeriod));
  const nova=NOVA.filter(i=>byId[i]),na=agg(2025,nova);
- const novaDev=percent(na[2],a[2]),novaArea=percent(na[0],a[0]);
+ const novaDev=percent(na[2],a[2]),novaArea=percent(na[1],a[1]);
  const USGS='https://www.usgs.gov/centers/eros/science/annual-national-land-cover-database';
  const stat2=(v,l)=>'<div class="about-stat"><strong>'+v+'</strong><span>'+l+'</span></div>';
  const finding=(v,t,d)=>'<section class="card about-finding"><strong class="about-finding-value">'+v+'</strong>'
@@ -289,7 +289,7 @@ function about(){
  '<h3 class="about-section-head">Key findings</h3>'+
  '<div class="grid equal about-findings-grid">'+
  finding(novaDev,'New development is concentrated in Northern Virginia.',
-  'Nine Northern Virginia jurisdictions account for '+novaDev+' of newly developed land while covering only '+novaArea+' of the mapped area.')+
+  'Nine Northern Virginia counties and independent cities account for '+novaDev+' of newly developed land since 1985 while covering only '+novaArea+' of Virginia’s land area, excluding open water.')+
  finding(developmentShare,'Forest and farmland account for most newly developed land.',
   percent(a[4],b[14])+' of 1985 farmland entered development, against '+percent(a[3],b[13])+' of forest — nearly three times the rate.')+
  finding(openShare,'Development has slowed, with open space accounting for the largest share.',
@@ -347,7 +347,7 @@ function lcTimeline(){
 function lcDonut(d,y,baseD){
  // In change view the ring shows where the net change went: the classes that
  // gained, sized by their gain. With every class shown the ring carries no
- // number of its own; each slice gets a leader line and a labeled box instead.
+ // number of its own and no callouts; the class list beside it carries the labels.
  const vals=baseD?d.values.map((v,i)=>Math.max(0,v-baseD.values[i])):d.values;
  const den=total(vals),r=39,c=2*Math.PI*r,W=110,H=110,cx=W/2,cy=H/2,all=cls==='all';
  let off=0;
