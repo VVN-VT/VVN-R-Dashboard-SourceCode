@@ -65,8 +65,8 @@ at build time (`__PUBLISHED__` in `template.html`, filled by
 The rail is rendered once and never re-rendered; the page body patches in place
 (`setHTML`/`morph`), so dropdowns stay usable while the year slider plays.
 Rails: Land Cover = Location, Map view, Year; County Explorer = Year (shared by
-both maps); New Development = Location, Development period, Year; Land
-Conversion = Location (plus per-block controls); Time Trends = Location only.
+both maps); New Development = Location, Year; Land Conversion = Location,
+Conversion period, Year; Time Trends = Location only.
 The maps step one year at a time; all 41 years are rendered and `dashboard.js`
 derives the years it offers from the frames it holds.
 
@@ -124,18 +124,16 @@ Understanding the data.
 ### New Development
 - Summary indicators: Newly developed in selected year; Newly developed since
   1985; Share of new development classified as open space.
-- **Development period** dropdown (New in selected year / Total since 1985) in the
-  rail, applying to **both** maps.
-- Map 1 "Where development expanded": new-development pixels drawn **gold** (SVG
-  filter `#vvn-gold`) in both periods. Chart below: "New development by year"; the
-  vertical-axis description is in the chart note, not on the axis.
+- Map 1 "Where development expanded" has its own **Development period** dropdown
+  (New in selected year / Total since 1985). New-development pixels are drawn
+  **gold** (SVG filter `#vvn-gold`) in both periods. Chart below: "New development
+  by year"; the vertical-axis description is in the chart note, not on the axis.
 - Map 2 "What new development became": development-type dropdown (Open space, Low,
-  Medium, High intensity) and a composition bar. Total since 1985 draws land
-  developed since 1985 by its most recent type. In "New in selected year" mode
-  the type split is the year-over-year change in cumulative type totals, which
-  also counts reclassification between types; a true annual split would need a
-  county-level table of the development types of land first developed each year
-  (`county_new_development_type_annual.csv`), which is not part of this build.
+  Medium, High intensity) and a composition bar. It is **always cumulative since
+  1985** and ignores the first map's period: land is grouped by its most recent
+  development type through the displayed year. An annual split would need a
+  county table of the types of land first developed each year, which this build
+  does not have, so none is offered.
 
 ### Land Conversion
 - Map 1: 3D forest and farmland conversion landscape with Conversion period
@@ -227,7 +225,9 @@ Definitions:
 - **Development-type share** = acreage of a type ÷ total cumulative new development at the same year × 100.
 - **Denominators.** Land-cover composition: total mapped area, 27,375,151 acres, including water. Share of land newly developed: mapped land excluding open water, about 25.3 million acres. Forest and farmland conversion rates: that class's own 1985 area. Development-type composition: total cumulative new development. The first two differ by about two million acres, so every share names which one it uses.
 - One validity mask applies across the pipeline: land carrying a recognized class in all nine snapshots.
-- Statewide new development in 2025: **848,490 acres** (the same figure in the Insights article's data table).
+- Statewide new development in 2025: **848,490 acres** (the same figure in the Insights article's data table). Northern Virginia's nine counties and independent cities hold **3.3% of Virginia's land area (excluding open water)** and 17.1% of new development; both products use the land denominator for this comparison.
+- **All developed land** and **cumulative new development** are different measurements. Net change in developed land (2025 minus 1985: about 799,500 acres) is smaller than cumulative new development (848,490) because some land stops being developed. Variables are named apart everywhere: `developed_acres`, `cumulative_new_development_acres`, `annual_new_development_acres`, `net_developed_change_acres`.
+- Five-year periods are labeled by the years in which land first entered development: 1986–1990, 1991–1995, … 2021–2025, in the dashboard and the Insight alike.
 - **Display rasters are 1200 px wide** (the source renders are 3000 px); the built HTML is about 23 MB. Dropping the width to 900 px would bring it to roughly 13 MB if a lighter file is needed.
 
 ## 6. Reproducible workflow and files
@@ -287,10 +287,16 @@ published date and writes the downloadable scripts ZIP.
 
 Checks that ship with the build: `verify_rebuild.py` rebuilds from nothing in a
 temporary folder and compares every field with the published `data.json` (map
-images identical pixel for pixel); `check_insight_consistency.py` confirms the
-dashboard and the Insight's data table carry identical values (60,515 compared);
-`test_data_integrity.js` runs the 13 data checks (original-cover classes may
-differ from the total by up to 3 acres of integer rounding). Slot 2 of each annual
+images identical pixel for pixel); `check_insight_consistency.py` compares the dashboard with the Insight's published
+tables measure by measure (coverage of all 5,453 county-years, no blank values,
+the seven cover classes, the five origins, the four development types, forest,
+farmland, developed land, and statewide totals for every year). Differences up to
+one acre per place-year are rounding (the article rounds to whole acres, the
+dashboard keeps one decimal) and anything larger fails; `test_data_integrity.js`
+runs the 13 data checks (original-cover classes may differ from the total by up
+to 3 acres of integer rounding); `test_render.js` renders every block for
+statewide and all 133 places and asserts the corrected calculations and wording;
+`test_interaction.js` (needs Playwright) checks that dropdowns survive playback. Slot 2 of each annual
 row is the sum of the five origin columns and slot 12 comes from
 `base_assets/all_developed_snapshots.csv`, so no unrounded Earth Engine output is
 needed.
@@ -299,7 +305,9 @@ needed.
 
 `scripts/prepare_data.R` derives everything in `Deployment_Data/` from
 `datasets/vvn_data.json` and recolors `datasets/raw_rasters/` into `www/rasters/`.
-It calls the Census API through `tigris` for boundaries, so it needs a network,
+County forest, farmland, developed land and the land-area denominator come from
+`county_cover_annual.csv`, and every statewide table is the sum of the county
+rows. It calls the Census API through `tigris` for boundaries, so it needs a network,
 and it is anchored to its own location so it runs from any working directory.
 Re-running it reproduces all eight data files and all 82 rasters byte for byte.
 
@@ -322,12 +330,14 @@ composition; 3D conversion landscape; county-level maps and rankings; five-year
 and annual trend charts; dark and light themes; downloadable source and data
 through GitHub.
 
-**Not included.** Per-pixel transition records or a year-to-year transition matrix
+**Not included.** The Shiny app still differs from the HTML in layout: it uses
+county symbols for the annual new-development map, keeps its own tab structure,
+and some of its development-type trend charts use the five-year snapshots. Per-pixel transition records or a year-to-year transition matrix
 (the rasters are classified display frames at 1200 px, so they show where a class
 is, not what each pixel changed from and to); full-resolution county zoom;
 fine-resolution hotspots; regional aggregation; image or chart export. Circle
-symbols locate a jurisdiction, not individual development. The Shiny app follows
-an older layout than the HTML and is updated separately.
+symbols locate a jurisdiction, not individual development. The Shiny app is updated
+separately.
 
 **Acceptance checks.**
 - All six tabs render, including empty or zero-length selections, with no
@@ -339,7 +349,7 @@ an older layout than the HTML and is updated separately.
 - Annual and five-year data are labeled clearly: maps, composition charts and
   county series are annual; the conversion trend blocks and the five-year chart
   are five-year by design.
-- `node test_data_integrity.js`, `verify_rebuild.py` and
+- `node test_data_integrity.js`, `node test_render.js`, `verify_rebuild.py` and
   `check_insight_consistency.py` pass.
 - Keyboard operation, legends, readability and mobile layout are checked before
   publication.
