@@ -8,13 +8,20 @@ Land cover for Virginia's 133 counties and independent cities, 1985–2025
 
 ## `scripts/`
 
-| File | What it does |
-|---|---|
-| `build_dashboard.py` | Builds the self-contained HTML from `template.html`, `style.css`, `dashboard.js` and `data/data.json`. Python standard library only. |
-| `dashboard.js`, `style.css`, `template.html` | The dashboard's charts, maps, styling and page shell. |
-| `prepare_map_frames.py` | Recolors the land-cover map frames in `data.json` (needs numpy, pillow). |
-| `prepare_intensity_frames.py` | Makes the four development-type map frames in `data.json` (needs numpy, pillow). |
-| `01_load_annual_frames.py` | Loads the annual map frames and county statistics into `data.json`. |
+Numbered in the order they run. Python only; steps 02-03 need numpy and pillow.
+
+| Step | File | What it does |
+|---|---|---|
+| 00 | `00_build_base_data.py` | Builds the base `data.json` from the source tables in `data/`: county outlines, the annual statistics table, the base map layers and the About photos (`base_assets/`). |
+| 01 | `01_load_annual_frames.py` | Adds the 41 annual map frames and the seven-class cover table. Needs the VVN Insights article's annual frames folder, which is not in this repository. |
+| 02 | `02_prepare_map_frames.py` | Recolors the land-cover frames and derives the explorer and origin map frames. |
+| 03 | `03_prepare_intensity_frames.py` | Makes the four development-type map frames. |
+| 04 | `04_prune_frames.py` | Blanks the raw frames nothing draws, to keep the file small. |
+| 05 | `05_build_dashboard.py` | Builds the self-contained HTML from `template.html`, `style.css`, `dashboard.js`, the embedded fonts and `data/data.json`. Standard library only. |
+
+Support files: `dashboard.js` (the charts, maps and interaction), `style.css`, `template.html` (page shell), `lc_paths.py` (where the scripts find `data/` and write the HTML), `fonts/` and `base_assets/`.
+
+`data/data.json` is already the output of steps 00-04, so step 05 alone rebuilds the dashboard from this repository. Steps 00-04 regenerate `data.json` from the source tables and need the Insight's frames folder for step 01.
 
 ## `data/`
 
@@ -23,7 +30,6 @@ Land cover for Virginia's 133 counties and independent cities, 1985–2025
 | `data.json` | Everything the dashboard embeds: county statistics, boundaries, display map frames. |
 | `vvn_data.json`, `county_cover_annual.csv`, `county_cover_snapshots.json`, `county_cumulative_development_annual.csv`, `county_development_intensity_annual.csv` | Source statistics by county and year. |
 | `raw_rasters/` | Classified display renders (`m5_cover_<year>.png`), before recoloring. |
-| `insight_project_brief.md` | The VVN Insights brief, embedded in the About tab. |
 
 ## `prompts/`
 
@@ -32,8 +38,8 @@ Land cover for Virginia's 133 counties and independent cities, 1985–2025
 ## Rebuild
 
 ```bash
-python scripts/build_dashboard.py            # writes Land_Cover/VVN_Land_Cover_Dashboard_v2.html
-python scripts/build_dashboard.py --output path/to/file.html
+python scripts/05_build_dashboard.py            # writes Land_Cover/VVN_Land_Cover_Dashboard_v2.html
+python scripts/05_build_dashboard.py --output path/to/file.html
 ```
 
 ## Notes

@@ -266,6 +266,7 @@ footer{border-color:var(--line)}
 .lc-donut-call{font-family:system-ui,sans-serif}
 .mast-kicker{font-size:12px;font-weight:700;letter-spacing:.09em;color:#F589B8!important;margin:0 0 2px!important}
 .mast-meta{font-size:13px;margin-top:10px!important;color:#8FA2AE!important}
+.mast-byline{font-size:13px;margin-top:2px!important;color:#C9D3DA!important;font-weight:700}
 .lc-meter.lc-div{position:relative}.lc-meter.lc-div>span{position:absolute;top:0;bottom:0}.lc-meter.lc-div:after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:#8FA2AE}
 .legend-head{margin:12px 0 0;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}.legend-head+.legend{margin-top:4px}
 .ramp-legend{display:flex;align-items:center;gap:8px;margin:8px 0 0;font-size:11px;color:var(--muted)}.ramp-legend i{display:block;flex:1;height:8px;border-radius:2px;max-width:110px}
@@ -323,6 +324,7 @@ body{background:var(--bg);color:var(--ink)}
 .mast-body{margin-top:14px}
 .mast p{color:var(--muted)}.mast-kicker{color:var(--vt-maroon)!important;letter-spacing:.08em;font-weight:700}
 .mast-meta{color:#6B7280!important}
+.mast-byline{color:#374151!important}
 .nav{background:#fff;border-bottom:1px solid var(--line)}
 .nav button{color:var(--ink);font-size:17px;border-bottom:4px solid transparent}
 .nav button:hover{background:transparent;text-decoration:underline;color:var(--ink)}

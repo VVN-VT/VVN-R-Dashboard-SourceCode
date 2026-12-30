@@ -310,7 +310,7 @@ function about(){
   row('Geographic coverage',fmt(C.length)+' counties and independent cities')+
   row('Geographic boundaries','2018 Census TIGER/Line')+
   '</tbody></table>')+
- card('Download data and code','','<div class="tabcopy links download-list"><div><a id="download-data" href="#" download="data.json">Download dashboard data (JSON)</a><p>County statistics, boundaries and display rasters.</p></div><div><a id="download-scripts" href="#" download="VVN_Dashboard_Scripts.zip">Download dashboard scripts (ZIP)</a><p>Python, JavaScript, CSS, HTML and README. Save the JSON beside the extracted scripts to rebuild the dashboard.</p></div></div>')+
+ card('Download data and code','','<div class=\"tabcopy links download-list\"><div><a href=\"https://github.com/VVN-VT/VVN-R-Dashboard-SourceCode/tree/main/Land_Cover\" target=\"_blank\" rel=\"noopener\">Dashboard source code (GitHub)</a><p>The full, editable project, including the build scripts.</p></div><div><a href=\"https://github.com/VVN-VT/VVN-R-Dashboard-SourceCode/tree/main/Land_Cover\" target=\"_blank\" rel=\"noopener\">Dashboard data (GitHub)</a><p>County statistics, boundaries and display rasters.</p></div></div>')+
  '</div>'+
  '<details class="card about-details"><summary>Understanding the data</summary><div class="definition">'+[
  ['Land cover','Surface type read from satellite imagery.'],
@@ -330,11 +330,9 @@ function about(){
  '<details class="card about-details"><summary>A note to our readers</summary>'+
  '<p>Visualizing Virginia’s Numbers (VVN) is a data science platform at Virginia Tech that provides '+
  'descriptive data analysis and interactive visualizations of public data about the Commonwealth. We welcome '+
- 'feedback, corrections and contributions from researchers, subject-matter experts and the public.</p>'+
- '<p>The <a href="#download-data">dashboard data</a> and <a href="#download-scripts">source code</a> are '+
- 'published so the analysis can be checked and rebuilt. AI tools assisted the analytical workflow, the '+
- 'visualization code and the writing; the authors remain responsible for the analysis and findings.</p>'+
- '<p><a id="download-insight-brief" href="#" download="VVN_Insights_Land_Cover_Brief.md">Read the original VVN Insights project brief</a></p>'+
+ 'feedback, corrections and contributions from researchers, subject-matter experts and the public. '+
+ 'AI tools assisted the analytical workflow, the visualization code and the writing; the authors remain responsible for the analysis and findings.</p>'+
+ '<p>This is the prompt we used to generate the dashboard: <a href="https://github.com/VVN-VT/VVN-R-Dashboard-SourceCode/blob/main/Land_Cover/prompts/VVN_Landcover_Dashboard_Plan.md" target="_blank" rel="noopener">Read the prompt on GitHub</a></p>'+
  '</details>';
 }
 
@@ -915,15 +913,6 @@ function bindBlockControls(q){
 // Provide self-contained downloads without any external file hosting.
 const downloadUrls={};
 function bindAboutDownloads(){
- const dataLink=$('download-data'),scriptLink=$('download-scripts');
- if(!dataLink||!scriptLink)return;
- if(!downloadUrls.data)downloadUrls.data=URL.createObjectURL(new Blob([$ ('data').textContent],{type:'application/json'}));
- if(!downloadUrls.scripts){
-  const bytes=Uint8Array.from(atob($('source-bundle').textContent.trim()),c=>c.charCodeAt(0));
-  downloadUrls.scripts=URL.createObjectURL(new Blob([bytes],{type:'application/zip'}));
- }
- dataLink.href=downloadUrls.data;scriptLink.href=downloadUrls.scripts;
- const briefLink=$('download-insight-brief'),brief=$('insight-brief');if(briefLink&&brief){if(!downloadUrls.brief){const bytes=Uint8Array.from(atob(brief.textContent.trim()),c=>c.charCodeAt(0));downloadUrls.brief=URL.createObjectURL(new Blob([bytes],{type:'text/markdown;charset=utf-8'}))}briefLink.href=downloadUrls.brief;}
 }
 function bindControls(){
  const c=$('county');if(c)c.onchange=e=>{county=e.target.value;refresh()};

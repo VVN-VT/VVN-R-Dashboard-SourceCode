@@ -15,7 +15,7 @@ file past 20 MB for detail no 720-pixel map can show.
 Also widens `cover` from nine dates to forty-one, from the same reductions,
 so the composition charts move with the maps.
 
-Run before prepare_map_frames.py and prepare_intensity_frames.py; those two
+Run before 02_prepare_map_frames.py and 03_prepare_intensity_frames.py; those two
 derive everything they draw from `frames` and need no change themselves.
 """
 import base64
@@ -26,7 +26,8 @@ import pathlib
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
-DATA = HERE.parent / "data" / "data.json"
+sys.path.insert(0, str(HERE))
+from lc_paths import DATA_JSON as DATA
 
 # the article's build output, found by walking up to the shared root
 def find(rel):
@@ -38,8 +39,8 @@ def find(rel):
 
 
 FRAMES = find("insights page/01_land cover/assets/frames/annual")
-COVER_CSV = HERE.parent / "data" / "county_cover_annual.csv"
-INTENSITY_CSV = HERE.parent / "data" / "county_development_intensity_annual.csv"
+COVER_CSV = find("insights page/01_land cover/datasets/county_cover_annual.csv")
+INTENSITY_CSV = find("insights page/01_land cover/datasets/county_development_intensity_annual.csv")
 YEARS = list(range(1985, 2026))
 ORDER = ["forest", "agriculture", "developed", "wetlands",
          "open_water", "shrub_grass", "barren"]

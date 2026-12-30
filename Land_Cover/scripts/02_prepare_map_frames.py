@@ -2,7 +2,7 @@ import json, base64, io
 from pathlib import Path
 import numpy as np
 from PIL import Image
-p=Path(__file__).resolve().parent.parent/'data'/'data.json'
+from lc_paths import DATA_JSON as p
 d=json.loads(p.read_text())
 old=['#238443','#e6c84f','#8a6f5c','#55a8a2','#477bac','#b8aa78','#969696']
 new=['#409A86','#EEC592','#F589B8','#9BB5D9','#4B81CD','#A8CF96','#C6B9DB']
