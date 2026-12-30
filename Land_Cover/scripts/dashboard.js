@@ -293,7 +293,7 @@ function about(){
  finding(developmentShare,'Forest and farmland account for most newly developed land.',
   percent(a[4],b[14])+' of 1985 farmland entered development, against '+percent(a[3],b[13])+' of forest — nearly three times the rate.')+
  finding(openShare,'Development has slowed, with open space accounting for the largest share.',
-  'Lawns, parks, verges and golf courses rather than buildings. New development in 2020–2025 ran '+paceDecline+'% below the 2000–2005 peak.')+
+  'Lawns, parks, roadsides and golf courses rather than buildings. New development in 2020–2025 ran '+paceDecline+'% below the 2000–2005 peak.')+
  '</div>'+
  '<section class="card about-block about-overview" aria-label="Policy implications">'+
  '<h3>Why these changes matter</h3><ul class="about-findings">'+
