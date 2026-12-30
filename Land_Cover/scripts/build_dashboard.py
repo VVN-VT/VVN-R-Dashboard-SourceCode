@@ -13,7 +13,7 @@ FONTS=[('GinesoCond',400,'normal','GinesoCond-400.woff2'),
        ('GinesoCond',700,'normal','GinesoCond-700.woff2'),
        ('AcherusGrotesque',400,'normal','AcherusGrotesque-400.woff2'),
        ('AcherusGrotesque',700,'normal','AcherusGrotesque-700.woff2')]
-font_css=''.join("@font-face{font-family:'%s';font-weight:%d;font-style:%s;font-display:swap;src:url(data:font/woff2;base64,%s) format('woff2')}"%(f,w,st,base64.b64encode((d/'fonts'/fn).read_bytes()).decode()) for f,w,st,fn in FONTS)
+font_css=''.join("@font-face{font-family:'%s';font-weight:%d;font-style:%s;font-display:swap;src:url(data:font/woff2;base64,%s) format('woff2')}"%(f,w,st,base64.b64encode((d/'fonts'/fn).read_bytes()).decode()) for f,w,st,fn in FONTS if (d/'fonts'/fn).exists())  # fonts optional: skipped if data/fonts is absent
 source_names=('README.md','build_dashboard.py','dashboard.js','prepare_intensity_frames.py','prepare_map_frames.py','style.css','template.html','test_render.js','test_interaction.js','test_data_integrity.js','insight_project_brief.md')+tuple('fonts/'+f[3] for f in FONTS)
 import re
 def scope_theme(css,scope='html[data-theme=light] '):
