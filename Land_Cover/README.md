@@ -25,6 +25,10 @@ Land cover for Virginia's 133 counties and independent cities, 1985–2025
 | `raw_rasters/` | Classified display renders (`m5_cover_<year>.png`), before recoloring. |
 | `insight_project_brief.md` | The VVN Insights brief, embedded in the About tab. |
 
+## `prompts/`
+
+`VVN_Landcover_Dashboard_Plan.md` is the design plan and prompt for the dashboard: tabs, controls, visual system and wording rules.
+
 ## Rebuild
 
 ```bash
