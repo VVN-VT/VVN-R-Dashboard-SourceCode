@@ -380,13 +380,6 @@ function lcComposition(d,y,baseD){
    (dl?'<span class="lc-meter lc-div"><span style="width:'+(w/2)+'%;left:'+(v<0?50-w/2:50)+'%;background:'+LC_COLORS[i]+'"></span></span></button>':'<span class="lc-meter"><span style="width:'+w+'%;background:'+col+'"></span></span></button>');
  }).join('')+'</div>';
 }
-function lcMiniTrend(fy){
- const years=D.cover.years, ids=getIds(), k=cls==='all'?0:Number(cls), vals=years.map(y=>total(ids.map(id=>exactCover(id,y)[k]))), min=0,max=Math.max(1,...vals), w=240,h=90;
- const xp=i=>8+(w-16)*i/(years.length-1),yp=v=>8+(h-26)*(1-v/max);
- const points=vals.map((v,i)=>'<circle cx="'+xp(i)+'" cy="'+yp(v)+'" r="'+(years[i]===fy?4:2.4)+'" fill="'+LC_COLORS[k]+'"><title>'+years[i]+': '+acreage(v)+'</title></circle>').join('');
- const start=vals[0],last=vals.at(-1),diff=last-start;
- return '<div class="lc-mini"><h4>'+esc(COV[k])+' over time</h4><div class="lc-mini-value">'+acreage(vals[years.indexOf(fy)])+' <span>in '+fy+'</span></div><svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+esc(COV[k])+' mapped area from 1985 to 2025"><line x1="8" y1="72" x2="232" y2="72" stroke="#e3e7e1"/><path d="'+vals.map((v,i)=>(i?'L':'M')+xp(i)+','+yp(v)).join(' ')+'" fill="none" stroke="'+LC_COLORS[k]+'" stroke-width="2.5" stroke-linejoin="round"/>'+points+'<text x="8" y="86" fill="#64716f" font-size="10">1985</text><text x="232" y="86" fill="#64716f" text-anchor="end" font-size="10">2025</text></svg>'+finding('From 1985 to 2025, '+COV[k].toLowerCase()+' area in '+subject()+(Math.abs(diff)<.5?' remained approximately unchanged.':(diff>0?' increased by ':' decreased by ')+acreage(Math.abs(diff))+'.'))+'</div>';
-}
 function lcYearAcreage(fy){
  const snapshot=coverData(fy),k=cls==='all'?null:Number(cls),isChange=lcMode==='change';
  const amount=k===null?total(snapshot.values):snapshot.values[k];
